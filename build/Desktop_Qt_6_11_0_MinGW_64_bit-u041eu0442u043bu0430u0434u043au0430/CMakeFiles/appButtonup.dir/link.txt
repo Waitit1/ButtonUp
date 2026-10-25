@@ -1,0 +1,3 @@
+C:\qt\Tools\CMake_64\bin\cmake.exe -E rm -f CMakeFiles\appButtonup.dir/objects.a
+C:\qt\Tools\mingw1310_64\bin\ar.exe qc CMakeFiles\appButtonup.dir/objects.a @CMakeFiles\appButtonup.dir\objects1.rsp
+C:\qt\Tools\mingw1310_64\bin\g++.exe -g -Wl,--whole-archive CMakeFiles\appButtonup.dir/objects.a -Wl,--no-whole-archive -o appButtonup.exe -Wl,--out-implib,libappButtonup.dll.a -Wl,--major-image-version,0,--minor-image-version,0 @CMakeFiles\appButtonup.dir\linkLibs.rsp

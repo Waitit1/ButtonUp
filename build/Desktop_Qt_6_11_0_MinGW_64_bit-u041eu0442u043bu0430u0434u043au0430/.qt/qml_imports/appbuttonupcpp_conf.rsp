@@ -1,0 +1,14 @@
+-rootPath
+C:/Users/ASUS/Documents/buttonupcpp
+-cmake-output
+-output-file
+C:/Users/ASUS/Documents/buttonupcpp/build/Desktop_Qt_6_11_0_MinGW_64_bit-u041eu0442u043bu0430u0434u043au0430/.qt/qml_imports/appbuttonupcpp_conf.cmake
+-importPath
+C:/Users/ASUS/Documents/buttonupcpp/build/Desktop_Qt_6_11_0_MinGW_64_bit-u041eu0442u043bu0430u0434u043au0430
+-importPath
+C:/Users/ASUS/Documents/buttonupcpp/build/Desktop_Qt_6_11_0_MinGW_64_bit-u041eu0442u043bu0430u0434u043au0430/buttonupcpp
+-importPath
+C:/qt/6.11.0/mingw_64/qml
+-qrcFiles
+C:/Users/ASUS/Documents/buttonupcpp/build/Desktop_Qt_6_11_0_MinGW_64_bit-u041eu0442u043bu0430u0434u043au0430/.qt/rcc/qmake_buttonupcpp.qrc
+C:/Users/ASUS/Documents/buttonupcpp/build/Desktop_Qt_6_11_0_MinGW_64_bit-u041eu0442u043bu0430u0434u043au0430/.qt/rcc/appbuttonupcpp_raw_qml_0.qrc
