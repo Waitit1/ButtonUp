@@ -30,7 +30,7 @@ Sign_in::Sign_in(QWidget *parent)
     title->setStyleSheet("font-size: 22px; font-weight: bold;");
 
     login = new QLineEdit(this);
-    login->setPlaceholderText("Введите логин");
+    login->setPlaceholderText("Введите почту");
 
     password = new QLineEdit(this);
     password->setPlaceholderText("Введите пароль");
@@ -53,7 +53,7 @@ Sign_in::Sign_in(QWidget *parent)
     forgot_button->setFont(forgot_font);
 
     QFormLayout *formLayout = new QFormLayout();
-    formLayout->addRow("Логин:", login);
+    formLayout->addRow("Почта:", login);
     formLayout->addRow("Пароль:", password);
 
     QVBoxLayout *layout = new QVBoxLayout(this);
@@ -88,12 +88,12 @@ void Sign_in::whenTapped()
     const QString loginText = login->text().trimmed();
 
     if (loginText.isEmpty() || password->text().isEmpty()) {
-        QMessageBox::warning(this, "Ошибка", "Введите логин и пароль");
+        QMessageBox::warning(this, "Ошибка", "Введите почту и пароль");
         return;
     }
 
     if (!Database::instance().authenticate(loginText, password->text())) {
-        QMessageBox::critical(this, "Ошибка", "Неверный логин или пароль");
+        QMessageBox::critical(this, "Ошибка", "Неверная почта или пароль");
         return;
     }
 

@@ -45,7 +45,7 @@ Sign_up::Sign_up(QWidget *parent)
 
 
     QFormLayout *formLayout = new QFormLayout();
-    formLayout->addRow("Логин:", login);
+    formLayout->addRow("Почта:", login);
     formLayout->addRow("Пароль:", password);
     formLayout->addRow("Повторите пароль:", repeat);
 
