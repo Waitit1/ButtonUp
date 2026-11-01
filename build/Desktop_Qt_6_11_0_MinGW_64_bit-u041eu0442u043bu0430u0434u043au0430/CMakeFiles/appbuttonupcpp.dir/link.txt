@@ -1,3 +1,0 @@
-C:\qt\Tools\CMake_64\bin\cmake.exe -E rm -f CMakeFiles\appbuttonupcpp.dir/objects.a
-C:\qt\Tools\mingw1310_64\bin\ar.exe qc CMakeFiles\appbuttonupcpp.dir/objects.a @CMakeFiles\appbuttonupcpp.dir\objects1.rsp
-C:\qt\Tools\mingw1310_64\bin\g++.exe -g -mwindows -Wl,--whole-archive CMakeFiles\appbuttonupcpp.dir/objects.a -Wl,--no-whole-archive -o appbuttonupcpp.exe -Wl,--out-implib,libappbuttonupcpp.dll.a -Wl,--major-image-version,0,--minor-image-version,0 @CMakeFiles\appbuttonupcpp.dir\linkLibs.rsp

@@ -41,5 +41,18 @@ add_custom_command(TARGET appButtonup POST_BUILD
         "$<TARGET_FILE_DIR:appButtonup>/smtp.ini.example"
 )
 
+# Игровые ресурсы лежат в assets/ и копируются рядом с .exe при сборке.
+add_custom_command(TARGET appButtonup POST_BUILD
+    COMMAND ${CMAKE_COMMAND} -E copy_if_different
+        "${CMAKE_CURRENT_SOURCE_DIR}/assets/clicksound.wav"
+        "$<TARGET_FILE_DIR:appButtonup>/clicksound.wav"
+    COMMAND ${CMAKE_COMMAND} -E copy_if_different
+        "${CMAKE_CURRENT_SOURCE_DIR}/assets/wakeup.mp3"
+        "$<TARGET_FILE_DIR:appButtonup>/wakeup.mp3"
+    COMMAND ${CMAKE_COMMAND} -E copy_if_different
+        "${CMAKE_CURRENT_SOURCE_DIR}/assets/timer.png"
+        "$<TARGET_FILE_DIR:appButtonup>/timer.png"
+)
+
 # db.db создаётся автоматически рядом с .exe при первом запуске,
 # поэтому пересборка не перезаписывает уже сохранённых пользователей.
