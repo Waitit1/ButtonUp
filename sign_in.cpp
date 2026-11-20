@@ -6,9 +6,11 @@
 
 #include <QLineEdit>
 #include <QPushButton>
+#include <QToolButton>
 #include <QLabel>
 #include <QFont>
 #include <QVBoxLayout>
+#include <QHBoxLayout>
 #include <QFormLayout>
 #include <QMessageBox>
 
@@ -36,6 +38,27 @@ Sign_in::Sign_in(QWidget *parent)
     password->setPlaceholderText("Введите пароль");
     password->setEchoMode(QLineEdit::Password);
 
+    QToolButton *showPassword = new QToolButton(this);
+    showPassword->setText(QStringLiteral("👁"));
+    showPassword->setCheckable(true);
+    showPassword->setToolTip("Показать пароль");
+    showPassword->setAccessibleName("Показать пароль");
+    showPassword->setCursor(Qt::PointingHandCursor);
+    showPassword->setStyleSheet(
+        "QToolButton { background-color: #303030; color: white; padding: 8px; border: none; border-radius: 6px; }"
+        "QToolButton:checked { background-color: #4CAF50; }"
+    );
+    connect(showPassword, &QToolButton::toggled, this, [this, showPassword](bool visible) {
+        password->setEchoMode(visible ? QLineEdit::Normal : QLineEdit::Password);
+        const QString label = visible ? QStringLiteral("Скрыть пароль") : QStringLiteral("Показать пароль");
+        showPassword->setToolTip(label);
+        showPassword->setAccessibleName(label);
+    });
+
+    QHBoxLayout *passwordRow = new QHBoxLayout();
+    passwordRow->addWidget(password, 1);
+    passwordRow->addWidget(showPassword);
+
     QPushButton *button = new QPushButton("Войти", this);
     QPushButton *reg_button = new QPushButton("Зарегистрироваться", this);
 
@@ -54,7 +77,7 @@ Sign_in::Sign_in(QWidget *parent)
 
     QFormLayout *formLayout = new QFormLayout();
     formLayout->addRow("Почта:", login);
-    formLayout->addRow("Пароль:", password);
+    formLayout->addRow("Пароль:", passwordRow);
 
     QVBoxLayout *layout = new QVBoxLayout(this);
     layout->addWidget(title);
