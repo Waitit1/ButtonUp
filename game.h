@@ -23,8 +23,9 @@ private slots:
     void onGameTimer();
 
 private:
+    static constexpr int roundDurationSeconds = 30;
     int f = 0;
-    int time = 30;
+    int time = roundDurationSeconds;
     int a1, b2, c3;
 
     QPushButton *button;

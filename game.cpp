@@ -79,7 +79,7 @@ Game::Game(QWidget *parent)
     tickTimer = new QTimer(this);
 
     // Timer label
-    timertext = new QLabel("Для старта нажмите на таймер");
+    timertext = new QLabel("Нажмите на таймер, чтобы начать");
     timertext->setAlignment(Qt::AlignCenter);
     timertext->setStyleSheet("color: white; font-size: 24px;");
 
@@ -139,16 +139,16 @@ void Game::onButtonClicked()
 void Game::onTimerButtonClicked()
 {
     f = 0;
-    time = 10;
+    time = roundDurationSeconds;
     button->setEnabled(true);
     timerButton->setEnabled(false);
     messageText->setText("Счёт: 0");
-    timertext->setText("Время: 10");
+    timertext->setText("Время: " + QString::number(time));
 
     button->move(310, 280);
 
     tickTimer->start(1000);
-    gameTimer->start(10000);
+    gameTimer->start(roundDurationSeconds * 1000);
 }
 
 void Game::onTickTimer()
