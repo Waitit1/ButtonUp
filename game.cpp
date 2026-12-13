@@ -79,7 +79,7 @@ Game::Game(QWidget *parent)
     tickTimer = new QTimer(this);
 
     // Timer label
-    timertext = new QLabel("Осталось:" + QString::number(time));
+    timertext = new QLabel("Для старта нажмите на таймер");
     timertext->setAlignment(Qt::AlignCenter);
     timertext->setStyleSheet("color: white; font-size: 24px;");
 
